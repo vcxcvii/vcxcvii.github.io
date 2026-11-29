@@ -81,6 +81,81 @@ const logoSvg = args.logo && existsSync(resolve(args.logo.replace(/^~/, homedir(
   ? readFileSync(resolve(args.logo.replace(/^~/, homedir())), "utf8").replace(/<\?xml[^>]*\?>/, "").trim()
   : "";
 
+const scriptBody = `
+const WRAPS=${JSON.stringify(wraps)},BODY=${JSON.stringify(body.toString("base64"))},
+      BIV=${JSON.stringify(bodyIv.toString("base64"))},ITER=${ITERATIONS};
+const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const f=document.getElementById('f'),e=document.getElementById('e'),btn=document.getElementById('b');
+f.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  e.textContent='';btn.disabled=true;btn.textContent='Opening\\u2026';
+  const pass=document.getElementById('p').value.trim().toLowerCase();
+  try{
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+    let ck=null;
+    for(const w of WRAPS){
+      try{
+        const kek=await crypto.subtle.deriveKey(
+          {name:'PBKDF2',salt:d64(w.s),iterations:ITER,hash:'SHA-256'},
+          base,{name:'AES-GCM',length:256},false,['decrypt']);
+        const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(w.i)},kek,d64(w.w));
+        ck=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
+        break;
+      }catch(_){}
+    }
+    if(!ck) throw new Error('no wrap');
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(BIV)},ck,d64(BODY));
+    document.getElementById('gate').remove();
+    const out=document.getElementById('out');
+    out.innerHTML=new TextDecoder().decode(pt);
+    out.hidden=false;
+    // innerHTML never executes <script>. Re-create each one so it does.
+    out.querySelectorAll('script').forEach(o=>{
+      const n=document.createElement('script');
+      for(const a of o.attributes) n.setAttribute(a.name,a.value);
+      n.textContent=o.textContent;
+      o.replaceWith(n);
+    });
+    const hs=[...out.querySelectorAll('article h2')];
+    const toc=out.querySelector('.toc');
+    if(toc&&hs.length){
+      toc.insertAdjacentHTML('beforeend',hs.map((h,i)=>{
+        h.id=h.id||'s'+i;return '<a href="#'+h.id+'">'+h.textContent+'</a>';}).join(''));
+      const links=[...toc.querySelectorAll('a')];
+      const io=new IntersectionObserver(es=>{
+        es.forEach(x=>{if(x.isIntersecting){
+          links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+x.target.id));}});
+      },{rootMargin:'-20% 0px -70% 0px'});
+      hs.forEach(h=>io.observe(h));
+    }
+  }catch(err){
+    e.textContent='That address does not open this page.';
+    btn.disabled=false;btn.textContent='Open';
+  }
+});
+`;
+
+// Hash the inline decrypt script when the decrypted payload carries no scripts
+// of its own. When the payload contains <script> tags, innerHTML + createElement
+// executes them dynamically after decryption, which browsers do not match
+// against static script-src hashes, so 'unsafe-inline' is unavoidable there.
+const scriptHash = createHash("sha256").update(scriptBody, "utf8").digest("base64");
+const payloadHasScript = /<script\b/i.test(plaintext.toString("utf8"));
+const scriptSrc = payloadHasScript ? "'unsafe-inline'" : `'sha256-${scriptHash}'`;
+const csp = [
+  "default-src 'none'",
+  `script-src ${scriptSrc}`,
+  "style-src 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'none'",
+  "connect-src 'none'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 const page = `---
 layout: none
 sitemap: false
@@ -91,6 +166,8 @@ sitemap: false
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="${csp}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="180x180">
 <title>${esc(args.title)}</title>
@@ -243,59 +320,7 @@ footer{margin-top:3.5rem;padding-top:1.3rem;border-top:1px solid var(--line);
 
 <div id="out" hidden></div>
 
-<script>
-const WRAPS=${JSON.stringify(wraps)},BODY=${JSON.stringify(body.toString("base64"))},
-      BIV=${JSON.stringify(bodyIv.toString("base64"))},ITER=${ITERATIONS};
-const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const f=document.getElementById('f'),e=document.getElementById('e'),btn=document.getElementById('b');
-f.addEventListener('submit',async ev=>{
-  ev.preventDefault();
-  e.textContent='';btn.disabled=true;btn.textContent='Opening\\u2026';
-  const pass=document.getElementById('p').value.trim().toLowerCase();
-  try{
-    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
-    let ck=null;
-    for(const w of WRAPS){
-      try{
-        const kek=await crypto.subtle.deriveKey(
-          {name:'PBKDF2',salt:d64(w.s),iterations:ITER,hash:'SHA-256'},
-          base,{name:'AES-GCM',length:256},false,['decrypt']);
-        const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(w.i)},kek,d64(w.w));
-        ck=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
-        break;
-      }catch(_){}
-    }
-    if(!ck) throw new Error('no wrap');
-    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(BIV)},ck,d64(BODY));
-    document.getElementById('gate').remove();
-    const out=document.getElementById('out');
-    out.innerHTML=new TextDecoder().decode(pt);
-    out.hidden=false;
-    // innerHTML never executes <script>. Re-create each one so it does.
-    out.querySelectorAll('script').forEach(o=>{
-      const n=document.createElement('script');
-      for(const a of o.attributes) n.setAttribute(a.name,a.value);
-      n.textContent=o.textContent;
-      o.replaceWith(n);
-    });
-    const hs=[...out.querySelectorAll('article h2')];
-    const toc=out.querySelector('.toc');
-    if(toc&&hs.length){
-      toc.insertAdjacentHTML('beforeend',hs.map((h,i)=>{
-        h.id=h.id||'s'+i;return '<a href="#'+h.id+'">'+h.textContent+'</a>';}).join(''));
-      const links=[...toc.querySelectorAll('a')];
-      const io=new IntersectionObserver(es=>{
-        es.forEach(x=>{if(x.isIntersecting){
-          links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+x.target.id));}});
-      },{rootMargin:'-20% 0px -70% 0px'});
-      hs.forEach(h=>io.observe(h));
-    }
-  }catch(err){
-    e.textContent='That address does not open this page.';
-    btn.disabled=false;btn.textContent='Open';
-  }
-});
-</script>
+<script>${scriptBody}</script>
 </body>
 </html>
 `;
