@@ -5,14 +5,10 @@
   var section = document.querySelector("[data-gh-user]");
   if (!section) return;
 
-  var user = section.getAttribute("data-gh-user");
   var graph = section.querySelector("[data-gh-graph]");
   var total = section.querySelector("[data-gh-total]");
   var fallback = section.querySelector("[data-gh-fallback]");
   var legend = section.querySelector("[data-gh-legend]");
-  var endpoint = "https://github-contributions-api.jogruber.de/v4/" + user + "?y=last";
-  var cacheKey = "github-contributions:" + user;
-  var cacheTtl = 6 * 60 * 60 * 1000;
   var cell = 10;
   var gap = 3;
   var rows = 7;
@@ -23,24 +19,6 @@
   var resizeTimer = null;
 
   graph.classList.add("is-loading");
-
-  function readCache() {
-    try {
-      var cached = JSON.parse(localStorage.getItem(cacheKey));
-      if (cached && Date.now() - cached.savedAt < cacheTtl) return cached.data;
-    } catch (error) {
-      return null;
-    }
-    return null;
-  }
-
-  function writeCache(data) {
-    try {
-      localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), data: data }));
-    } catch (error) {
-      /* Storage can be unavailable. Rendering still works. */
-    }
-  }
 
   function columnsForWidth(maxColumns) {
     var width = graph.clientWidth || section.clientWidth || 280;
@@ -121,24 +99,12 @@
   }
 
   var embed = document.getElementById("gh-contrib-json");
-  try { if (embed) return setData(JSON.parse(embed.textContent)); } catch (e) {}
-
-  var cached = readCache();
-  if (cached) setData(cached);
-
-  fetch(endpoint)
-    .then(function (response) {
-      if (!response.ok) throw new Error("GitHub contribution request failed");
-      return response.json();
-    })
-    .then(function (data) {
-      writeCache(data);
-      setData(data);
-    })
-    .catch(function () {
-      graph.classList.remove("is-loading");
-      /* Keep the plain GitHub link as the no-data fallback. */
-    });
+  try {
+    if (embed) setData(JSON.parse(embed.textContent));
+    else graph.classList.remove("is-loading");
+  } catch (e) {
+    graph.classList.remove("is-loading");
+  }
 
   window.addEventListener("resize", function () {
     if (!contributionData) return;
