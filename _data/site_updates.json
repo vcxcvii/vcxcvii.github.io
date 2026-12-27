@@ -1,7 +1,31 @@
 {
-  "last_processed_commit": "9d44f31819e35ab314d696c7a8834b03df795797",
+  "last_processed_commit": "e2e2e833f1cd5c092b2359f4cd536f10cedd419d",
   "updated_at": "2026-12-27",
   "updates": [
+    {
+      "id": "2026-12-27-e2e2e83",
+      "date": "2026-12-27",
+      "title": "Side Quests now includes talks, book, and podcast",
+      "summary": "The Side Quests page now brings together my projects, talks, book, and podcast. Each project shows whether it is live or retired and links to its source code or related essay where available.",
+      "benefits": [
+        {
+          "label": "Find everything together",
+          "text": "Use the section links to jump between projects, speaking, the book, and the podcast."
+        },
+        {
+          "label": "Check project status",
+          "text": "Status labels on the listings and project pages show what is currently available."
+        },
+        {
+          "label": "Keep saved links",
+          "text": "The previous Speaking page addresses redirect to the combined page."
+        }
+      ],
+      "commit_shas": [
+        "e2e2e833f1cd5c092b2359f4cd536f10cedd419d"
+      ],
+      "source": "git-trailer"
+    },
     {
       "id": "2026-10-25-dbf7ae1",
       "date": "2026-10-25",
