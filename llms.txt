@@ -1,3 +1,9 @@
+---
+layout: none
+permalink: /llms.txt
+sitemap: false
+mcp: false
+---
 # Varun Choraria
 
 > B2B SaaS product marketer, now at HCLTech. Essays on go-to-market strategy, management, careers, AI, product marketing, and building useful things.
@@ -12,6 +18,8 @@ Varun Choraria is a B2B SaaS product marketer with 8+ years of experience across
 - [/tags/](/tags/): essays grouped by topic
 - [/feed/](/feed/): RSS subscription instructions
 
+{% for post in site.posts %}- [{{ post.title }}]({{ post.url | absolute_url }}) ({{ post.date | date: "%Y-%m-%d" }}): {{ post.description | default: post.excerpt | strip_html | normalize_space }}
+{% endfor %}
 ## Work
 
 - [/work/](/work/): roles and outcomes, newest first
