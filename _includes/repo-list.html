@@ -15,7 +15,7 @@
           {% else %}
             <strong>{{ quest.name }}</strong>
           {% endif %}
-          <span class="quest-state">{{ quest.state }}</span>
+          <span class="quest-state" data-status="{{ quest.status }}">{{ quest.status }}</span>
         </div>
         <p>{{ quest.description }}</p>
       </li>

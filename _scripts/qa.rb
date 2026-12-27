@@ -78,7 +78,8 @@ REQUIRED_COLORS = %w[#002f9e #4d86fa #9be9a8 #40c463 #30a14e #216e39].freeze
 # Raised again to 19,990 for the preferred-sources button on the title row:
 # the heading becomes a flex row, and the control gains a border, padding and
 # a visited state that outranks a:visited. The sheet sits at 19,969.
-CSS_BUDGET = 19_990
+# Raised to 20,532 for green and red monospace Live/Retired status bars.
+CSS_BUDGET = 20_532
 GITHUB_JS_BUDGET = 8_000
 # Category glyphs that predate the brand-mark rule in DESIGN.md. Anything else
 # under _includes/logos/ has to be a Simple Icons path with its own fill, never
@@ -375,7 +376,7 @@ def design_guardrails
     quest["featured"] == true && (!quest["link"] || !quest["icon"])
   end
   errs << "Content: featured side quests require a link and icon: #{invalid_featured_quests.map { |quest| quest["name"] }.join(', ')}" unless invalid_featured_quests.empty?
-  required_quests = ["Master Shifu", "Michealangelo", "VC's Notes", "Self-updating GitHub profile", "MCP server", "Lazarus Pit", "GTM Buddy Marketing Skills", "GTM Buddy Design and Engineering", "GTM Skills (SDR)"]
+  required_quests = ["Master Shifu", "Michealangelo", "VC's Notes", "Self-updating GitHub profile", "MCP server", "Lazarus Pit"]
   quest_names = quest_data.map { |quest| quest["name"] }
   missing_quests = required_quests - quest_names
   errs << "Content: side-quest directory missing #{missing_quests.join(', ')}" unless missing_quests.empty?

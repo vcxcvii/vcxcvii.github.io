@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <meta charset="utf-8">
+  <title>Redirecting&hellip;</title>
+  <link rel="canonical" href="{{ '/side-quests/' | absolute_url }}">
+  <script>
+    (function () {
+      var target = {{ '/side-quests/' | relative_url | jsonify }};
+      var hash = location.hash || "#speaking";
+      location.replace(target + hash);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ '/side-quests/#speaking' | relative_url }}"></noscript>
+  <meta name="robots" content="noindex">
+  <h1>Redirecting&hellip;</h1>
+  <a href="{{ '/side-quests/#speaking' | relative_url }}">Click here if you are not redirected.</a>
+</html>

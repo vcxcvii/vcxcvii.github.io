@@ -11,7 +11,7 @@ ask_quip: "Or tap one below. None of them will ask about my five-year plan."
 ---
 **In short:** I'm a B2B SaaS product marketer, with 8+ years spent across B2B SaaS AI product companies. As of Sept 2026, I'm a Group Manager, Product Marketing at HCLTech.
 
-I sometimes do [speaking gigs](/speaking/#speaking), I've [written a book](/speaking/#book), [hosted a podcast](/speaking/#podcast). Besides that I'm actively into bodybuilding and also a 1st Dan Black Belt in Tae Kwon Do.
+I sometimes do [speaking gigs](/side-quests/#speaking), I've [written a book](/side-quests/#book), [hosted a podcast](/side-quests/#podcast). Besides that I'm actively into bodybuilding and also a 1st Dan Black Belt in Tae Kwon Do.
 
 ---
 

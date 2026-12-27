@@ -88,7 +88,7 @@ _layouts/home.html         Intro, social links, GitHub, archive, side quests
 _includes/social-links.html Accessible inline social icons
 _includes/repo-list.html   Featured side projects and canonical links
 _data/quests.yml           Complete side-quest directory and homepage feature flags
-side-quests/index.md       Grouped directory generated from quest data
+side-quests/index.md       Grouped quest directory, book, speaking, and podcast
 _layouts/entry.html        Essay, related essays, older/newer links
 _sass/main.scss            Only design stylesheet, inlined at build
 assets/js/gh-graph.js      Only homepage application JavaScript

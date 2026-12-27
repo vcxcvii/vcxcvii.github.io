@@ -115,4 +115,4 @@ The numbers behind these, on request.
 - Delivered sessions on product marketing and B2B GTM at Wynter Games, AIC Prestige, NITI Aayog, AIM, Microsoft for Startups, and Headstart Network
 - Wrote and self-published *Miracle-preneuring: Why Anyone Can and Should Be an Entrepreneur*
 
-More on [my speaking page](/speaking/). The tools I build in public are [side quests](/side-quests/).
+More of my [talks are listed under Side Quests](/side-quests/#speaking). The tools I build in public are [side quests](/side-quests/).

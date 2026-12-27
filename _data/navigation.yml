@@ -8,8 +8,6 @@
   url: /blog/
 - label: Side Quests
   url: /side-quests/
-- label: Speaking
-  url: /speaking/
 # Uses This is back in the bar, in the slot Consulting freed. Eight is the
 # ceiling, and Contact counts as the eighth. It is also linked from the footer,
 # under About.

@@ -1,6 +1,8 @@
 - name: Interview Recon
-  group: Personal
+  essay: hunting-season-for-the-rest-of-us
+  group: Projects
   state: Public
+  status: Live
   icon: github
   link: /side-quests/interview-recon/
   repo: interview-recon
@@ -10,8 +12,10 @@
   description: Turns your AI coding agent into an interview research analyst. Candidate-POV company dossiers, JD-mapped talking points, and a 90-day plan. Free-tier friendly by design.
 
 - name: Master Shifu
-  group: Personal
+  essay: i-now-have-my-own-master-shifu
+  group: Projects
   state: Public
+  status: Live
   icon: github
   link: /side-quests/master-shifu/
   repo: master-shifu
@@ -21,8 +25,10 @@
   description: Consulting case framework skills for AI agents. 32 frameworks extracted from 19 MBA casebooks.
 
 - name: Michealangelo
-  group: Personal
+  essay: how-to-design-without-ai-slop
+  group: Projects
   state: Public
+  status: Live
   icon: github
   link: /side-quests/michealangelo/
   repo: michealangelo
@@ -32,8 +38,9 @@
   description: Self-improving design-system skills for Claude, Codex, and other Agent Skills-compatible coding agents.
 
 - name: Rainmaker
-  group: Personal
+  group: Projects
   state: Public
+  status: Live
   icon: github
   link: /side-quests/rainmaker/
   repo: rainmaker
@@ -43,29 +50,35 @@
   description: Open-source SEO and AEO agent that ranks every finding by distance to revenue, checks the live SERP before briefing anything, and keeps a permanent record of whether the fix worked.
 
 - name: VC's Notes
-  group: Personal
+  group: Projects
   state: Public
+  status: Live
   icon: github
   link: https://github.com/vcxcvii/vcxcvii.github.io
   description: This lightweight Jekyll publication about AI, GTM, management, careers, and side quests.
 
 - name: Self-updating GitHub profile
-  group: Personal
+  group: Projects
   state: Public
+  status: Live
   icon: github
   link: https://github.com/vcxcvii/vcxcvii
   description: Profile README that refreshes itself from current GitHub activity.
 
 - name: MCP server
-  group: Personal
+  essay: nobody-uses-my-mcp-server-building-it-still-worked
+  group: Projects
   state: Public
+  status: Live
   icon: mcp
   link: /mcp/
   description: Lets MCP-compatible AI clients read this site's current posts and pages directly.
 
 - name: Lazarus Pit
-  group: Experiments
+  essay: 9-09-percent-of-nobody
+  group: Projects
   state: Retired
+  status: Retired
   icon: github
   link: /side-quests/lazarus-pit/
   # No repo: key, and not featured. The repository this was built in was
@@ -73,18 +86,3 @@
   # was serving rainmaker's releases under this quest. Nothing exists to point
   # at, and a retired experiment does not belong on the homepage.
   description: A self-healing UX agent that read Clarity sessions and filed proposed fixes as GitHub issues. The repository it was built in became Rainmaker.
-
-- name: GTM Buddy Marketing Skills
-  group: Work
-  state: Private
-  description: Shared marketing skills and context for consistent SEO, CRO, copy, ads, analytics, email, and research work.
-
-- name: GTM Buddy Design and Engineering
-  group: Work
-  state: Private
-  description: Reusable agent workspace for building, testing, and shipping responsive GTM Buddy web pages.
-
-- name: GTM Skills (SDR)
-  group: Work
-  state: Private
-  description: Routed SDR skills for cold calls, LinkedIn messages, email sequences, and competitive displacement.

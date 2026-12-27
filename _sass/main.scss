@@ -1178,18 +1178,28 @@ a.days-cell.e:hover::after {
   margin-top: 2.5rem;
 }
 
-.quest-heading {
+.quest-heading,
+:is(h1, h2, h3):has(> .quest-state) {
   display: flex;
-  gap: .75rem;
-  align-items: baseline;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
 }
 
 .quest-state {
   flex: 0 0 auto;
-  @extend %muted;
-  font-size: .75rem;
+  font: 400 .75rem "JetBrains Mono", var(--font-mono);
+  letter-spacing: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  padding: .1rem .4rem;
+  line-height: 1.4;
+  color: #fff;
+  background: #137333;
 }
+.quest-state[data-status="Retired"] { background: #b3261e; }
 
 /* Directory rows tint on hover. Decoration only: the row carries name, state and
    description as ordinary text, so nothing here is the sole carrier of meaning
@@ -1728,6 +1738,8 @@ a.days-cell.e:hover::after {
    are the only place the trigger is named. Nesting handles the descendant
    rules: ::selection inside the mixin compiles to "<theme> ::selection". */
 @mixin dark-theme {
+.quest-state { color: #102016; background: #6dd58c; }
+.quest-state[data-status="Retired"] { background: #ff8a80; }
   --color-bg:#16181a;
   --color-surface:#212427;
   --color-text:#e4e4e4;
