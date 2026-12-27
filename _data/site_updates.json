@@ -1,7 +1,27 @@
 {
-  "last_processed_commit": "2fb592f7aa4f2fd96a4635780eb3735d780b915a",
+  "last_processed_commit": "a74a34a9301123aaaa2e6ca2e742122ac305b649",
   "updated_at": "2026-12-27",
   "updates": [
+    {
+      "id": "2026-12-27-a74a34a",
+      "date": "2026-12-27",
+      "title": "New essay on turning 30 and the decade ahead",
+      "summary": "I published December things, 2026, looking back at the past five Decembers and sharing my priorities for wealth, career, health, and the next decade.",
+      "benefits": [
+        {
+          "label": "Read the essay",
+          "text": "The new essay is available on the homepage, in the blog, and through RSS."
+        },
+        {
+          "label": "Read offline",
+          "text": "The essay can be downloaded as an ePub or a PDF."
+        }
+      ],
+      "commit_shas": [
+        "a74a34a9301123aaaa2e6ca2e742122ac305b649"
+      ],
+      "source": "git-trailer"
+    },
     {
       "id": "2026-12-27-e2e2e83",
       "date": "2026-12-27",
